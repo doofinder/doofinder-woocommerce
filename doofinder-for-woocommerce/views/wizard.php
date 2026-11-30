@@ -7,6 +7,10 @@
 
 namespace Doofinder\WP;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Doofinder\WP\Settings;
 
 /**

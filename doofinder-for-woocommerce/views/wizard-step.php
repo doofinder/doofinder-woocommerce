@@ -5,6 +5,10 @@
  * @package Doofinder\WP\Setup_Wizard
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Doofinder\WP\Setup_Wizard;
 use Doofinder\WP\Settings;
 

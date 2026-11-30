@@ -7,6 +7,10 @@
 
 namespace Doofinder\WP;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $df_error = $df_error ?? false;
 
 use Doofinder\WP\Setup_Wizard;
