@@ -134,7 +134,7 @@ class Multilanguage {
 
 		if ( $hide_button ) {
 
-			$GLOBALS['hide_save_button'] = true;
+			$GLOBALS['doofinder_hide_save_button'] = true;
 		}
 
 		$notice_html =
