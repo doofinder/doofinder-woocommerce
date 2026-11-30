@@ -19,21 +19,21 @@ use Doofinder\WP\Setup_Wizard;
  */
 
 $sectors = array(
-	__( 'Automotive', 'wordpress-doofinder' )            => 'autos',
-	__( 'Beauty & Cosmetics', 'wordpress-doofinder' )    => 'beauty',
-	__( 'Childcare', 'wordpress-doofinder' )             => 'childcare',
-	__( 'Electronics & Technology', 'wordpress-doofinder' ) => 'technology',
-	__( 'Fashion', 'wordpress-doofinder' )               => 'fashion',
-	__( 'Food & Beverage', 'wordpress-doofinder' )       => 'food',
-	__( 'Home & Garden', 'wordpress-doofinder' )         => 'home',
-	__( 'Industrial & Business Supplies', 'wordpress-doofinder' ) => 'industrial',
-	__( 'Jewelry & Luxury', 'wordpress-doofinder' )      => 'jewelry',
-	__( 'Media & Entertainment', 'wordpress-doofinder' ) => 'media',
-	__( 'Pets', 'wordpress-doofinder' )                  => 'pets',
-	__( 'Pharma', 'wordpress-doofinder' )                => 'pharma',
-	__( 'Sports & Outdoor Activities', 'wordpress-doofinder' ) => 'sport',
-	__( 'Toys, Games & Hobbies', 'wordpress-doofinder' ) => 'toys',
-	__( 'Other', 'wordpress-doofinder' )                 => 'others',
+	__( 'Automotive', 'doofinder-for-woocommerce' )       => 'autos',
+	__( 'Beauty & Cosmetics', 'doofinder-for-woocommerce' ) => 'beauty',
+	__( 'Childcare', 'doofinder-for-woocommerce' )        => 'childcare',
+	__( 'Electronics & Technology', 'doofinder-for-woocommerce' ) => 'technology',
+	__( 'Fashion', 'doofinder-for-woocommerce' )          => 'fashion',
+	__( 'Food & Beverage', 'doofinder-for-woocommerce' )  => 'food',
+	__( 'Home & Garden', 'doofinder-for-woocommerce' )    => 'home',
+	__( 'Industrial & Business Supplies', 'doofinder-for-woocommerce' ) => 'industrial',
+	__( 'Jewelry & Luxury', 'doofinder-for-woocommerce' ) => 'jewelry',
+	__( 'Media & Entertainment', 'doofinder-for-woocommerce' ) => 'media',
+	__( 'Pets', 'doofinder-for-woocommerce' )             => 'pets',
+	__( 'Pharma', 'doofinder-for-woocommerce' )           => 'pharma',
+	__( 'Sports & Outdoor Activities', 'doofinder-for-woocommerce' ) => 'sport',
+	__( 'Toys, Games & Hobbies', 'doofinder-for-woocommerce' ) => 'toys',
+	__( 'Other', 'doofinder-for-woocommerce' )            => 'others',
 );
 
 $selected_sector = Settings::get_sector( '' )
@@ -42,7 +42,7 @@ $selected_sector = Settings::get_sector( '' )
 <form action="<?php echo esc_url( Setup_Wizard::get_url( array( 'step' => '1' ) ) ); ?>" method="post">
 	<div class="df-setup-step__actions">
 		<select id="sector-select" name="sector" required>
-			<option value="" selected disabled hidden> - <?php esc_html_e( 'Choose a sector', 'wordpress-doofinder' ); ?> - </option>
+			<option value="" selected disabled hidden> - <?php esc_html_e( 'Choose a sector', 'doofinder-for-woocommerce' ); ?> - </option>
 			<?php
 			foreach ( $sectors as $sector => $key ) {
 				$is_selected = false;
@@ -59,7 +59,7 @@ $selected_sector = Settings::get_sector( '' )
 			}
 			?>
 		</select>
-		<button type="submit"><?php esc_html_e( 'Next', 'wordpress-doofinder' ); ?></button>
+		<button type="submit"><?php esc_html_e( 'Next', 'doofinder-for-woocommerce' ); ?></button>
 		<input type="hidden" id="process-step-input" name="process-step" value="1" />
 		<input type="hidden" id="next-step-input" name="next-step" value="2" />
 	</div>

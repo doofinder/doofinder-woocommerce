@@ -100,8 +100,8 @@ class Migration {
 	public static function add_notices() {
 		$migration_completed = 'completed' === get_option( Setup_Wizard::$wizard_migration_option );
 		if ( $migration_completed ) {
-			$notice_title   = __( 'Migration status', 'wordpress-doofinder' );
-			$notice_message = __( 'Doofinder settings have been migrated successfully.', 'wordpress-doofinder' );
+			$notice_title   = __( 'Migration status', 'doofinder-for-woocommerce' );
+			$notice_message = __( 'Doofinder settings have been migrated successfully.', 'doofinder-for-woocommerce' );
 			$notice_name    = 'migration-status';
 			Admin_Notices::add_notice( $notice_name, $notice_title, $notice_message, 'success' );
 			// Set this notice to be shown once.

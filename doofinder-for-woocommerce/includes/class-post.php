@@ -94,7 +94,7 @@ class Post {
 			function () {
 				add_meta_box(
 					'doofinder-for-wp-visibility-settings',
-					__( 'Doofinder - Indexing', 'wordpress-doofinder' ),
+					__( 'Doofinder - Indexing', 'doofinder-for-woocommerce' ),
 					function () {
 						self::render_html_indexing_visibility();
 					},

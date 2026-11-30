@@ -594,9 +594,9 @@ class Setup_Wizard {
 	 */
 	public static function get_setup_wizard_notice_html( $settings = true ) {
 
-		$message = __( 'Please, run setup wizard to finish installation.', 'wordpress-doofinder' );
+		$message = __( 'Please, run setup wizard to finish installation.', 'doofinder-for-woocommerce' );
 		if ( Settings::is_configuration_complete() ) {
-			$message = __( 'Looks like Doofinder is already set up. You can review the configuration in the settings or run the setup wizard.', 'wordpress-doofinder' );
+			$message = __( 'Looks like Doofinder is already set up. You can review the configuration in the settings or run the setup wizard.', 'doofinder-for-woocommerce' );
 		}
 
 		// Hide the settings button in settings page.
@@ -615,16 +615,16 @@ class Setup_Wizard {
 						</figure>
 					</div>
 					<div class="df-notice-col content">
-						<h3><?php esc_html_e( 'Welcome to Doofinder', 'wordpress-doofinder' ); ?></h3>
+						<h3><?php esc_html_e( 'Welcome to Doofinder', 'doofinder-for-woocommerce' ); ?></h3>
 						<p>
 							<?php echo esc_html( $message ); ?>
 						</p>
 					</div>
 					<div class="df-notice-col extra">
 						<div class="submit">
-							<a href="<?php echo esc_url( self::get_url( array( 'step' => 1 ) ) ); ?>" class="button-primary button-setup-wizard"><?php esc_html_e( 'Run Setup Wizard', 'wordpress-doofinder' ); ?></a>
+							<a href="<?php echo esc_url( self::get_url( array( 'step' => 1 ) ) ); ?>" class="button-primary button-setup-wizard"><?php esc_html_e( 'Run Setup Wizard', 'doofinder-for-woocommerce' ); ?></a>
 							<?php if ( $settings ) : ?>
-								&nbsp;<a class="button-secondary button-settings" href="<?php echo esc_url( Settings::get_url() ); ?>"><?php esc_html_e( 'Go to Settings', 'wordpress-doofinder' ); ?></a>
+								&nbsp;<a class="button-secondary button-settings" href="<?php echo esc_url( Settings::get_url() ); ?>"><?php esc_html_e( 'Go to Settings', 'doofinder-for-woocommerce' ); ?></a>
 							<?php endif; ?>
 						</div>
 					</div>
@@ -656,9 +656,9 @@ class Setup_Wizard {
 							</figure>
 						</div>
 						<div class="df-notice-col content">
-							<h3><?php esc_html_e( 'Doofinder Indexing Status', 'wordpress-doofinder' ); ?></h3>
-							<p><?php esc_html_e( "The product feed is being processed. Depending on the size of the store's product catalogue, this process may take a few minutes.", 'wordpress-doofinder' ); ?></p>
-							<p><strong><?php esc_html_e( 'Your products may not appear correctly updated in search results until the process is complete.', 'wordpress-doofinder' ); ?></strong></p>
+							<h3><?php esc_html_e( 'Doofinder Indexing Status', 'doofinder-for-woocommerce' ); ?></h3>
+							<p><?php esc_html_e( "The product feed is being processed. Depending on the size of the store's product catalogue, this process may take a few minutes.", 'doofinder-for-woocommerce' ); ?></p>
+							<p><strong><?php esc_html_e( 'Your products may not appear correctly updated in search results until the process is complete.', 'doofinder-for-woocommerce' ); ?></strong></p>
 
 						</div>
 						<div class="df-notice-col extra align-center">
@@ -691,8 +691,8 @@ class Setup_Wizard {
 							</figure>
 						</div>
 						<div class="df-notice-col content">
-							<h3><?php esc_html_e( 'Doofinder Indexing Status', 'wordpress-doofinder' ); ?></h3>
-							<p><?php esc_html_e( 'The product feed has been processed.', 'wordpress-doofinder' ); ?></p>
+							<h3><?php esc_html_e( 'Doofinder Indexing Status', 'doofinder-for-woocommerce' ); ?></h3>
+							<p><?php esc_html_e( 'The product feed has been processed.', 'doofinder-for-woocommerce' ); ?></p>
 						</div>
 						<div class="df-notice-col extra align-center">
 							<figure class="logo" style="width:5rem;height:auto;float:left;margin:.5em 0;margin-right:0.75rem;">
@@ -723,7 +723,7 @@ class Setup_Wizard {
 
 		?>
 		<p class="doofinder-button-setup-wizard" style="width:100px;float:right;position:relative;top:-68px;">
-			<a href="<?php echo esc_url( self::get_url( array( 'step' => 1 ) ) ); ?>" class="button-secondary"><?php esc_html_e( 'Setup Wizard', 'wordpress-doofinder' ); ?></a>
+			<a href="<?php echo esc_url( self::get_url( array( 'step' => 1 ) ) ); ?>" class="button-secondary"><?php esc_html_e( 'Setup Wizard', 'doofinder-for-woocommerce' ); ?></a>
 		</p>
 		<?php
 
@@ -901,7 +901,7 @@ class Setup_Wizard {
 			Settings::set_sector( $sector );
 			$this->js_go_to_step( 2 );
 		} else {
-			$this->add_wizard_step_error( $step, 'sector', __( 'Please select a sector.', 'wordpress-doofinder' ) );
+			$this->add_wizard_step_error( $step, 'sector', __( 'Please select a sector.', 'doofinder-for-woocommerce' ) );
 		}
 	}
 
@@ -1084,19 +1084,19 @@ class Setup_Wizard {
 		$dooplugins_host = isset( $_REQUEST['dooplugins_endpoint'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['dooplugins_endpoint'] ) ) : null; // i.e: https://eu1-plugins.doofinder.com.
 
 		if ( empty( $api_key ) ) {
-			$this->add_wizard_step_error( $step, 'api-key', __( 'API key is missing.', 'wordpress-doofinder' ) );
+			$this->add_wizard_step_error( $step, 'api-key', __( 'API key is missing.', 'doofinder-for-woocommerce' ) );
 		} else {
 			$this->remove_wizard_step_error( $step, 'api-key' );
 		}
 
 		if ( empty( $api_host ) ) {
-			$this->add_wizard_step_error( $step, 'api-host', __( 'API host is missing.', 'wordpress-doofinder' ) );
+			$this->add_wizard_step_error( $step, 'api-host', __( 'API host is missing.', 'doofinder-for-woocommerce' ) );
 		} else {
 			$this->remove_wizard_step_error( $step, 'api-host' );
 		}
 
 		if ( empty( $dooplugins_host ) ) {
-			$this->add_wizard_step_error( $step, 'dooplugins-host', __( 'API dooplugins is missing.', 'wordpress-doofinder' ) );
+			$this->add_wizard_step_error( $step, 'dooplugins-host', __( 'API dooplugins is missing.', 'doofinder-for-woocommerce' ) );
 		} else {
 			$this->remove_wizard_step_error( $step, 'dooplugins-host' );
 		}
@@ -1153,7 +1153,7 @@ class Setup_Wizard {
 		// Exit early if tokens do not match.
 		if ( $token !== $saved_token ) {
 			$this->log->log( 'Processing Wizard Step 2 - The received token does not match the saved one' );
-			$this->add_wizard_step_error( $step, 'token', __( 'Invalid token', 'wordpress-doofinder' ) );
+			$this->add_wizard_step_error( $step, 'token', __( 'Invalid token', 'doofinder-for-woocommerce' ) );
 			return false;
 		} else {
 			$this->remove_wizard_step_error( $step, 'token' );

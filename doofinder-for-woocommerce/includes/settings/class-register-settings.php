@@ -86,14 +86,14 @@ trait Register_Settings {
 
 		add_settings_section(
 			$section_id,
-			__( 'General Settings', 'wordpress-doofinder' ),
+			__( 'General Settings', 'doofinder-for-woocommerce' ),
 			function () {
 				?>
 			<p class="description">
 				<?php
 				esc_html_e(
 					'The following options allow to identify you and your search engine in Doofinder servers.',
-					'wordpress-doofinder'
+					'doofinder-for-woocommerce'
 				);
 				?>
 									</p>
@@ -106,7 +106,7 @@ trait Register_Settings {
 		$enable_js_layer_option_name = 'doofinder_for_wp_enable_js_layer';
 		add_settings_field(
 			$enable_js_layer_option_name,
-			__( 'Enable Doofinder Script', 'wordpress-doofinder' ),
+			__( 'Enable Doofinder Script', 'doofinder-for-woocommerce' ),
 			function () use ( $enable_js_layer_option_name ) {
 				$this->render_html_enable_js_layer( $enable_js_layer_option_name );
 			},
@@ -120,7 +120,7 @@ trait Register_Settings {
 		$api_key_option_name = 'doofinder_for_wp_api_key';
 		add_settings_field(
 			$api_key_option_name,
-			__( 'Api Key', 'wordpress-doofinder' ),
+			__( 'Api Key', 'doofinder-for-woocommerce' ),
 			function () use ( $api_key_option_name ) {
 				$this->render_html_api_key( $api_key_option_name );
 			},
@@ -136,7 +136,7 @@ trait Register_Settings {
 
 		add_settings_field(
 			$region_option_name,
-			__( 'Region', 'wordpress-doofinder' ),
+			__( 'Region', 'doofinder-for-woocommerce' ),
 			function () use ( $region_option_name ) {
 				$this->render_html_zone_select( $region_option_name );
 			},
@@ -154,7 +154,7 @@ trait Register_Settings {
 			$this->language->get_option_name( 'doofinder_for_wp_search_engine_hash' );
 		add_settings_field(
 			$search_engine_hash_option_name,
-			__( 'Search Engine HashID', 'wordpress-doofinder' ),
+			__( 'Search Engine HashID', 'doofinder-for-woocommerce' ),
 			function () use ( $search_engine_hash_option_name ) {
 				$this->render_html_search_engine_hash( $search_engine_hash_option_name );
 			},
@@ -175,7 +175,7 @@ trait Register_Settings {
 		$update_on_save_option_name = 'doofinder_for_wp_update_on_save';
 		add_settings_field(
 			$update_on_save_option_name,
-			__( 'Automatically process modified products', 'wordpress-doofinder' ),
+			__( 'Automatically process modified products', 'doofinder-for-woocommerce' ),
 			function () use ( $update_on_save_option_name ) {
 				$this->render_html_update_on_save( $update_on_save_option_name );
 			},
@@ -190,7 +190,7 @@ trait Register_Settings {
 			$this->language->get_option_name( 'doofinder_for_wp_js_layer' );
 		add_settings_field(
 			$js_layer_option_name,
-			__( 'JS Layer Script', 'wordpress-doofinder' ),
+			__( 'JS Layer Script', 'doofinder-for-woocommerce' ),
 			function () use ( $js_layer_option_name ) {
 				$this->render_html_js_layer( $js_layer_option_name );
 			},
@@ -216,14 +216,14 @@ trait Register_Settings {
 
 			add_settings_section(
 				$section_id,
-				__( 'Product Data Settings', 'wordpress-doofinder' ),
+				__( 'Product Data Settings', 'doofinder-for-woocommerce' ),
 				function () {
 					?>
 				<p class="description">
 					<?php
 					esc_html_e(
 						'The following options allow you to set up which data you would like to index.',
-						'wordpress-doofinder'
+						'doofinder-for-woocommerce'
 					);
 					?>
 										</p>
@@ -236,7 +236,7 @@ trait Register_Settings {
 			$image_size_option_name = Settings::$image_size_option;
 			add_settings_field(
 				$image_size_option_name,
-				__( 'Image Size', 'wordpress-doofinder' ),
+				__( 'Image Size', 'doofinder-for-woocommerce' ),
 				function () use ( $image_size_option_name ) {
 					$this->render_html_image_size_field( $image_size_option_name );
 				},
@@ -292,7 +292,7 @@ trait Register_Settings {
 			add_settings_error(
 				'doofinder_for_wp_messages',
 				'doofinder_for_wp_message_api_key',
-				__( 'API Key is mandatory.', 'wordpress-doofinder' )
+				__( 'API Key is mandatory.', 'doofinder-for-woocommerce' )
 			);
 		}
 
@@ -321,7 +321,7 @@ trait Register_Settings {
 			add_settings_error(
 				'doofinder_for_wp_messages',
 				'doofinder_for_wp_message_hosts',
-				__( 'Hosts are mandatory.', 'wordpress-doofinder' )
+				__( 'Hosts are mandatory.', 'doofinder-for-woocommerce' )
 			);
 		}
 
@@ -353,7 +353,7 @@ trait Register_Settings {
 			add_settings_error(
 				'doofinder_for_wp_messages',
 				'doofinder_for_wp_message_search_engine_hash',
-				__( 'HashID is mandatory.', 'wordpress-doofinder' )
+				__( 'HashID is mandatory.', 'doofinder-for-woocommerce' )
 			);
 		}
 
@@ -374,7 +374,7 @@ trait Register_Settings {
 			add_settings_error(
 				'doofinder_for_wp_messages',
 				'doofinder_for_wp_message_update_on_save',
-				__( 'Update on save is mandatory.', 'wordpress-doofinder' )
+				__( 'Update on save is mandatory.', 'doofinder-for-woocommerce' )
 			);
 		}
 		return $input;
@@ -392,7 +392,7 @@ trait Register_Settings {
 			add_settings_error(
 				'doofinder_for_wp_messages',
 				'doofinder_for_wp_message',
-				__( 'Selecting a region is mandatory.', 'wordpress-doofinder' )
+				__( 'Selecting a region is mandatory.', 'doofinder-for-woocommerce' )
 			);
 			return '';
 		}

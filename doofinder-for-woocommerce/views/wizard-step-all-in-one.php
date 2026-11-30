@@ -36,8 +36,8 @@ $this->process_wizard_step( $step_state );
 		array(
 			'step'       => 1,
 			'step_state' => $step_state,
-			'title'      => __( 'Select your sector', 'wordpress-doofinder' ),
-			'desc'       => __( 'Please select your business sector', 'wordpress-doofinder' ),
+			'title'      => __( 'Select your sector', 'doofinder-for-woocommerce' ),
+			'desc'       => __( 'Please select your business sector', 'doofinder-for-woocommerce' ),
 		)
 	); // Render step 2.
 
@@ -46,8 +46,8 @@ $this->process_wizard_step( $step_state );
 		array(
 			'step'       => 2,
 			'step_state' => $step_state,
-			'title'      => __( 'Connect with Doofinder', 'wordpress-doofinder' ),
-			'desc'       => __( "If you don't have a Doofinder account a new one will be created", 'wordpress-doofinder' ),
+			'title'      => __( 'Connect with Doofinder', 'doofinder-for-woocommerce' ),
+			'desc'       => __( "If you don't have a Doofinder account a new one will be created", 'doofinder-for-woocommerce' ),
 		)
 	);
 	?>

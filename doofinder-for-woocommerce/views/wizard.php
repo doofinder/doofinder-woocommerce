@@ -26,7 +26,7 @@ $styles  = wp_styles();
 	<meta name="viewport" content="width=device-width" />
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<?php /* translators: %s is replaced with the name of the WordPress site. */ ?>
-	<title><?php echo esc_html( sprintf( __( '%s - Doofinder Setup Wizard', 'wordpress-doofinder' ), get_bloginfo( 'name' ) ) ); ?></title>
+	<title><?php echo esc_html( sprintf( __( '%s - Doofinder Setup Wizard', 'doofinder-for-woocommerce' ), get_bloginfo( 'name' ) ) ); ?></title>
 	<link rel="stylesheet" href="<?php echo esc_url( $styles->base_url . $styles->registered['common']->src ); ?>"><?php // phpcs:ignore WordPress.WP.EnqueuedResources ?>
 	<link rel="stylesheet" href="<?php echo esc_url( Doofinder_For_WordPress::plugin_url() ); ?>assets/css/admin.css"><?php // phpcs:ignore WordPress.WP.EnqueuedResources ?>
 	<link rel="stylesheet" href="<?php echo esc_url( Doofinder_For_WordPress::plugin_url() ); ?>assets/css/wizard.css"><?php // phpcs:ignore WordPress.WP.EnqueuedResources ?>
@@ -35,7 +35,7 @@ $styles  = wp_styles();
 
 <body class="df-setup">
 	<main>
-		<h1><?php esc_html_e( 'Doofinder Setup Wizard', 'wordpress-doofinder' ); ?></h1>
+		<h1><?php esc_html_e( 'Doofinder Setup Wizard', 'doofinder-for-woocommerce' ); ?></h1>
 
 		<div class="df-setup-content box">
 			<?php
@@ -44,7 +44,7 @@ $styles  = wp_styles();
 		</div>
 		<div class="df-setup-modal-wrapper"></div>
 
-		<a href="<?php echo esc_url( Settings::get_url() ); ?>" class="df-setup-skip df-setup-skip-main"><?php esc_html_e( 'Skip and exit setup', 'wordpress-doofinder' ); ?></a>
+		<a href="<?php echo esc_url( Settings::get_url() ); ?>" class="df-setup-skip df-setup-skip-main"><?php esc_html_e( 'Skip and exit setup', 'doofinder-for-woocommerce' ); ?></a>
 	</main>
 	<script>
 		const doofinderCurrentLanguage = '';
