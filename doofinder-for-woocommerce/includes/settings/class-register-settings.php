@@ -114,7 +114,7 @@ trait Register_Settings {
 			$section_id
 		);
 
-		register_setting( self::$top_level_menu, $enable_js_layer_option_name );
+		register_setting( self::$top_level_menu, $enable_js_layer_option_name, array( 'sanitize_callback' => 'sanitize_text_field' ) );
 
 		// API Key.
 		$api_key_option_name = 'doofinder_for_wp_api_key';
@@ -198,7 +198,7 @@ trait Register_Settings {
 			$section_id
 		);
 
-		register_setting( self::$top_level_menu, $js_layer_option_name );
+		register_setting( self::$top_level_menu, $js_layer_option_name, array( 'sanitize_callback' => array( $this, 'sanitize_js_layer' ) ) );
 	}
 
 	/**
@@ -244,7 +244,7 @@ trait Register_Settings {
 				$section_id
 			);
 
-			register_setting( self::$top_level_menu, $image_size_option_name );
+			register_setting( self::$top_level_menu, $image_size_option_name, array( 'sanitize_callback' => 'sanitize_text_field' ) );
 		}
 	}
 
@@ -397,5 +397,19 @@ trait Register_Settings {
 			return '';
 		}
 		return $region_input;
+	}
+
+	/**
+	 * Sanitize the JS Layer script.
+	 *
+	 * The value is the script snippet pasted from Doofinder, so its markup is stored as received
+	 * and only non-string input is discarded.
+	 *
+	 * @param mixed $input JS Layer script value.
+	 *
+	 * @return string
+	 */
+	public function sanitize_js_layer( $input ) {
+		return is_string( $input ) ? $input : '';
 	}
 }
