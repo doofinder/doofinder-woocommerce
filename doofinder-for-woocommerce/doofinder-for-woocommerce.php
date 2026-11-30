@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: DOOFINDER Search and Discovery for WP & WooCommerce
+ * Plugin Name: Doofinder: AI Search & Discovery for WooCommerce
  * License: MIT
  * License URI: https://opensource.org/licenses/MIT
  * Version: 2.19.3

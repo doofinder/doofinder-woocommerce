@@ -267,7 +267,7 @@ trait Register_Settings {
 				}
 
 				add_menu_page(
-					'Doofinder WP & WooCommerce Search',
+					'Doofinder: AI Search & Discovery for WooCommerce',
 					'Doofinder',
 					'manage_options',
 					self::$top_level_menu,

@@ -1,4 +1,4 @@
-=== DOOFINDER Search and Discovery for WP & WooCommerce ===
+=== Doofinder: AI Search & Discovery for WooCommerce ===
 Contributors: Doofinder
 Tags: search, autocomplete
 Version: 2.19.3
