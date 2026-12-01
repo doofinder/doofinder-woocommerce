@@ -292,13 +292,14 @@ class Update_Manager {
 	}
 
 	/**
-	 * Update: 2.19.3
-	 * Add the attempts counter to the update on save queue table, used to stop retrying the
-	 * items whose requests keep failing.
+	 * Update: 2.19.5
+	 * Remove the error notice of the 2.19.3 update, whose ALTER TABLE failed on databases without
+	 * that permission. The update on save attempts are now kept in an option instead.
 	 *
 	 * @return bool
 	 */
-	public static function update_021903() {
-		return Update_On_Save::add_attempts_column();
+	public static function update_021905() {
+		Admin_Notices::remove_notice( 'update-021903' );
+		return true;
 	}
 }
