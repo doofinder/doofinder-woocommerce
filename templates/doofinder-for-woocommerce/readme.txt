@@ -126,6 +126,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 2.19.5 =
+- Replaced the ALTER TABLE of the update on save table with an option.
+
 = 2.19.4 =
 - Compatibility with WordPress 7.2 and fixes for the issues reported by Plugin Check.
 
