@@ -1,9 +1,9 @@
-=== DOOFINDER Search and Discovery for WP & WooCommerce ===
+=== Doofinder: AI Search & Discovery for WooCommerce ===
 Contributors: Doofinder
 Tags: search, autocomplete
 Version: ${PLUGIN_VERSION}
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
 Stable tag: ${PLUGIN_VERSION}
 License: MIT
@@ -125,6 +125,9 @@ For in-depth insights into Doofinder and its features, check out our comprehensi
 You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/doofinder-for-woocommerce)
 
 == Changelog ==
+
+= 2.19.4 =
+- Compatibility with WordPress 7.2 and fixes for the issues reported by Plugin Check.
 
 = 2.19.3 =
 - Fixed update on save removing products from the queue when the request to Doofinder failed. Failed items are now retried on the next runs, up to 3 attempts.

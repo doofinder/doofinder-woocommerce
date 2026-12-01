@@ -1,11 +1,12 @@
 <?php
 /**
- * Plugin Name: DOOFINDER Search and Discovery for WP & WooCommerce
+ * Plugin Name: Doofinder: AI Search & Discovery for WooCommerce
  * License: MIT
  * License URI: https://opensource.org/licenses/MIT
- * Version: 2.19.3
+ * Version: 2.19.4
  * Requires at least: 5.6
  * Requires PHP: 7.0
+ * Text Domain: doofinder-for-woocommerce
  * Author: Doofinder
  * Description: Integrate Doofinder Search in your WordPress site or WooCommerce shop.
  *
@@ -44,7 +45,7 @@ if ( ! class_exists( '\Doofinder\WP\Doofinder_For_WordPress' ) ) :
 		 * @var string
 		 */
 
-		public static $version = '2.19.3';
+		public static $version = '2.19.4';
 
 		/**
 		 * The only instance of Doofinder_For_WordPress
@@ -75,7 +76,7 @@ if ( ! class_exists( '\Doofinder\WP\Doofinder_For_WordPress' ) ) :
 		 * @since 1.0.0
 		 */
 		public function __clone() {
-			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'wordpress-doofinder' ), '0.1' );
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'doofinder-for-woocommerce' ), '0.1' );
 		}
 
 		/**
@@ -84,7 +85,7 @@ if ( ! class_exists( '\Doofinder\WP\Doofinder_For_WordPress' ) ) :
 		 * @since 1.0.0
 		 */
 		public function __wakeup() {
-			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'wordpress-doofinder' ), '0.1' );
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'doofinder-for-woocommerce' ), '0.1' );
 		}
 
 		/* Initialization *************************************************************/
@@ -150,7 +151,7 @@ if ( ! class_exists( '\Doofinder\WP\Doofinder_For_WordPress' ) ) :
 					// Check if the plugin exists.
 					$old_plugin_notice_name = 'doofinder-for-wp-old-version-detected';
 					if ( file_exists( WP_PLUGIN_DIR . '/doofinder/doofinder.php' ) ) {
-						Admin_Notices::add_notice( $old_plugin_notice_name, __( 'Deprecated version of Doofinder plugin detected', 'wordpress-doofinder' ), __( 'The Doofinder plugin has been merged into the new version of Doofinder for WooCommerce and is no longer needed. Therefore, we have deactivated it. We recommend uninstalling it to avoid future issues.', 'wordpress-doofinder' ), 'warning' );
+						Admin_Notices::add_notice( $old_plugin_notice_name, __( 'Deprecated version of Doofinder plugin detected', 'doofinder-for-woocommerce' ), __( 'The Doofinder plugin has been merged into the new version of Doofinder for WooCommerce and is no longer needed. Therefore, we have deactivated it. We recommend uninstalling it to avoid future issues.', 'doofinder-for-woocommerce' ), 'warning' );
 					} else {
 						Admin_Notices::remove_notice( $old_plugin_notice_name );
 					}
@@ -444,44 +445,44 @@ if ( ! class_exists( '\Doofinder\WP\Doofinder_For_WordPress' ) ) :
 			$df_schedules = array(
 				'wp_doofinder_each_5_minutes'  => array(
 					/* translators: %s is replaced with an integer number representing the minutes. */
-					'display'  => sprintf( __( 'Each %s minutes', 'wordpress-doofinder' ), 5 ),
+					'display'  => sprintf( __( 'Each %s minutes', 'doofinder-for-woocommerce' ), 5 ),
 					'interval' => MINUTE_IN_SECONDS * 5,
 				),
 				'wp_doofinder_each_15_minutes' => array(
 					/* translators: %s is replaced with an integer number representing the minutes. */
-					'display'  => sprintf( __( 'Each %s minutes', 'wordpress-doofinder' ), 15 ),
+					'display'  => sprintf( __( 'Each %s minutes', 'doofinder-for-woocommerce' ), 15 ),
 					'interval' => MINUTE_IN_SECONDS * 15,
 				),
 				'wp_doofinder_each_30_minutes' => array(
 					/* translators: %s is replaced with an integer number representing the minutes. */
-					'display'  => sprintf( __( 'Each %s minutes', 'wordpress-doofinder' ), 30 ),
+					'display'  => sprintf( __( 'Each %s minutes', 'doofinder-for-woocommerce' ), 30 ),
 					'interval' => MINUTE_IN_SECONDS * 30,
 				),
 				'wp_doofinder_each_60_minutes' => array(
-					'display'  => __( 'Each hour', 'wordpress-doofinder' ),
+					'display'  => __( 'Each hour', 'doofinder-for-woocommerce' ),
 					'interval' => HOUR_IN_SECONDS,
 				),
 				'wp_doofinder_each_2_hours'    => array(
 					/* translators: %s is replaced with an integer number representing the hours. */
-					'display'  => sprintf( __( 'Each %s hours', 'wordpress-doofinder' ), 2 ),
+					'display'  => sprintf( __( 'Each %s hours', 'doofinder-for-woocommerce' ), 2 ),
 					'interval' => HOUR_IN_SECONDS * 2,
 				),
 				'wp_doofinder_each_6_hours'    => array(
 					/* translators: %s is replaced with an integer number representing the hours. */
-					'display'  => sprintf( __( 'Each %s hours', 'wordpress-doofinder' ), 6 ),
+					'display'  => sprintf( __( 'Each %s hours', 'doofinder-for-woocommerce' ), 6 ),
 					'interval' => HOUR_IN_SECONDS * 6,
 				),
 				'wp_doofinder_each_12_hours'   => array(
 					/* translators: %s is replaced with an integer number representing the hours. */
-					'display'  => sprintf( __( 'Each %s hours', 'wordpress-doofinder' ), 12 ),
+					'display'  => sprintf( __( 'Each %s hours', 'doofinder-for-woocommerce' ), 12 ),
 					'interval' => HOUR_IN_SECONDS * 12,
 				),
 				'wp_doofinder_each_day'        => array(
-					'display'  => __( 'Once a day', 'wordpress-doofinder' ),
+					'display'  => __( 'Once a day', 'doofinder-for-woocommerce' ),
 					'interval' => DAY_IN_SECONDS,
 				),
 				'wp_doofinder_disabled'        => array(
-					'display'  => __( 'Disabled', 'wordpress-doofinder' ),
+					'display'  => __( 'Disabled', 'doofinder-for-woocommerce' ),
 					'interval' => DAY_IN_SECONDS,
 				),
 			);

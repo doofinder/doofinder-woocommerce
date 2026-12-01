@@ -411,14 +411,15 @@ class Update_On_Save {
 	 */
 	public static function clean_updated_items( $ids, $action ) {
 		global $wpdb;
-		$table_name = $wpdb->prefix . 'doofinder_update_on_save';
-		$ids        = implode( ',', esc_sql( $ids ) );
-		$query      = 'DELETE FROM ' . esc_sql( $table_name ) . " WHERE post_id IN ($ids) AND type_action = '" . esc_sql( $action ) . "'";
-		// WordPress.DB.PreparedSQL can be ignored because we are sanitizing everything with `esc_sql()` function instead.
-		$affected_rows = $wpdb->query( $query ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$ids          = array_map( 'absint', (array) $ids );
+		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		$values       = array_merge( $ids, array( $action ) );
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$affected_rows = $wpdb->query( $wpdb->prepare( 'DELETE FROM ' . $wpdb->prefix . "doofinder_update_on_save WHERE post_id IN ($placeholders) AND type_action = %s", $values ) );
 
 		$log = new Log( 'update-on-save-add-item.log' );
-		$log->log( 'Update on save: ' . $action . "d $affected_rows rows with IDs: $ids" );
+		$log->log( 'Update on save: ' . $action . "d $affected_rows rows with IDs: " . implode( ',', $ids ) );
 	}
 
 	/**

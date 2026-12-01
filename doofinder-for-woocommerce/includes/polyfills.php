@@ -8,6 +8,10 @@
  * @package Polyfills
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! function_exists( 'str_contains' ) ) {
 	/**
 	 * Polyfill for str_contains function (introduced in PHP 8).
