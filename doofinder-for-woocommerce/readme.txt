@@ -1,11 +1,11 @@
 === Doofinder: AI Search & Discovery for WooCommerce ===
 Contributors: Doofinder
 Tags: search, autocomplete
-Version: 2.19.5
+Version: 2.19.6
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 2.19.5
+Stable tag: 2.19.6
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -125,6 +125,9 @@ For in-depth insights into Doofinder and its features, check out our comprehensi
 You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/doofinder-for-woocommerce)
 
 == Changelog ==
+
+= 2.19.6 =
+- Fixed the "Undefined array key 0" PHP warning and the missing category in the Doofinder script on product pages when the product categories are not keyed from 0.
 
 = 2.19.5 =
 - Replaced the ALTER TABLE of the update on save table with an option.
