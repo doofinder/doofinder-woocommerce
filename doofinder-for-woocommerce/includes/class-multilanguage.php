@@ -134,12 +134,12 @@ class Multilanguage {
 
 		if ( $hide_button ) {
 
-			$GLOBALS['hide_save_button'] = true;
+			$GLOBALS['doofinder_hide_save_button'] = true;
 		}
 
 		$notice_html =
 			'<div class="notice notice-error"><p>'
-			. __( 'You have a multi-language site. Please choose a language first to configure Doofinder.', 'woocommerce-doofinder' )
+			. __( 'You have a multi-language site. Please choose a language first to configure Doofinder.', 'doofinder-for-woocommerce' )
 			. '</p></div>';
 
 		return $notice_html;

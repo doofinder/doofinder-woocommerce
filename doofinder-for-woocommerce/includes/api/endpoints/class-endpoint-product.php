@@ -5,6 +5,10 @@
  * @package Doofinder\WP\Endpoints
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ini_set( 'serialize_precision', '-1' ); // phpcs:ignore WordPress.PHP.IniSet
 
 use Doofinder\WP\Endpoints;
