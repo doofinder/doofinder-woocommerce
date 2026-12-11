@@ -173,8 +173,10 @@ class JS_Layer {
 		}
 		if ( is_product() ) {
 			$terms = get_the_terms( get_the_ID(), 'product_cat' );
-			if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
-				return $this->get_term_hierarchy_path( $terms[0] );
+			// Filters on get_the_terms may key the terms by term ID instead of from 0, so take the first one by position.
+			$term = is_array( $terms ) ? reset( $terms ) : false;
+			if ( $term instanceof \WP_Term ) {
+				return $this->get_term_hierarchy_path( $term );
 			}
 		} elseif ( is_product_category() ) {
 			$term = get_queried_object();
