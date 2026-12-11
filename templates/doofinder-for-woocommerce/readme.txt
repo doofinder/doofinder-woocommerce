@@ -126,6 +126,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 2.20.0 =
+- WooCommerce stores register their Doofinder sales from the plugin when it is installed or updated to this version.
+
 = 2.19.6 =
 - Fixed the "Undefined array key 0" PHP warning and the missing category in the Doofinder script on product pages when the product categories are not keyed from 0.
 
