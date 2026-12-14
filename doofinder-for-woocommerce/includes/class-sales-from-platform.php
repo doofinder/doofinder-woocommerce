@@ -40,7 +40,7 @@ class Sales_From_Platform {
 		// The statuses WooCommerce takes as paid. Orders waiting for a bank transfer or a cheque stay
 		// on hold until the merchant marks them as paid; cash on delivery ones are paid when placed.
 		foreach ( wc_get_is_paid_statuses() as $status ) {
-			add_action( "woocommerce_order_status_$status", array( __CLASS__, 'queue_sale' ) );
+			add_action( "woocommerce_order_status_$status", array( __CLASS__, 'queue_sale' ), 10, 2 );
 		}
 
 		add_action( self::ACTION, array( __CLASS__, 'send_sale' ), 10, 2 );
@@ -125,11 +125,17 @@ class Sales_From_Platform {
 	}
 
 	/**
-	 * Queues the sale of an order that has just been paid, to be sent in the background.
+	 * Queues the sale of an order that has just been paid, to be sent in the background. Orders
+	 * created in the admin aren't sales of the online store, as with the other platforms.
 	 *
-	 * @param int $order_id The order id.
+	 * @param int       $order_id The order id.
+	 * @param \WC_Order $order    The order.
 	 */
-	public static function queue_sale( $order_id ) {
+	public static function queue_sale( $order_id, $order ) {
+		if ( 'admin' === $order->get_created_via() ) {
+			return;
+		}
+
 		as_enqueue_async_action( self::ACTION, array( $order_id, 1 ), 'doofinder' );
 	}
 
