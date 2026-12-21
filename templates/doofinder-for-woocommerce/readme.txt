@@ -81,7 +81,7 @@ The installation and activation process for Doofinder is the same as any other [
 -   WooCommerce plugin installed and activated.
 -   WordPress and WooCommerce APIs are active and accessible.
 
-Additionally, you'll need a Doofinder account. If you don't have one yet, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 30-day free trial. Or, you can also do this during the installation process.
+Additionally, you'll need a Doofinder account. If you don't have one yet, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 15-day free trial. Or, you can also do this during the installation process.
 
 
 **You have two options to install the plugin**:
