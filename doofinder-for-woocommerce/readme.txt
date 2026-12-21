@@ -1,11 +1,11 @@
 === Doofinder: AI Search & Discovery for WooCommerce ===
 Contributors: Doofinder
 Tags: search, autocomplete
-Version: 2.20.0
+Version: 2.20.1
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 2.20.0
+Stable tag: 2.20.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -125,6 +125,9 @@ For in-depth insights into Doofinder and its features, check out our comprehensi
 You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/doofinder-for-woocommerce)
 
 == Changelog ==
+
+= 2.20.1 =
+- Update the plugin description
 
 = 2.20.0 =
 - WooCommerce stores register their Doofinder sales from the plugin when it is installed or updated to this version.

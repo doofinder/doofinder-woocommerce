@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Doofinder_Constants {
 
-	const VERSION            = '2.20.0';
-	const PLUGINS_URL_FORMAT = 'https://%splugins.doofinder.com';
-	const API_URL_FORMAT     = 'https://%sadmin.doofinder.com';
+	const VERSION            = '2.20.1';
+	const PLUGINS_URL_FORMAT = 'https://acova-dooplugins.ngrok.doofinder.com';
+	const API_URL_FORMAT     = 'https://acova-doomanager.ngrok.doofinder.com';
 }

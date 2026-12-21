@@ -126,6 +126,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 2.20.1 =
+- Update the plugin description
+
 = 2.20.0 =
 - WooCommerce stores register their Doofinder sales from the plugin when it is installed or updated to this version.
 - Orders created in the admin are not sent as sales.
