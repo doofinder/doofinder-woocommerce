@@ -1,11 +1,11 @@
 === Doofinder: AI Search & Discovery for WooCommerce ===
 Contributors: Doofinder
 Tags: search, autocomplete
-Version: 2.20.0
+Version: 2.20.1
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 2.20.0
+Stable tag: 2.20.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -81,7 +81,7 @@ The installation and activation process for Doofinder is the same as any other [
 -   WooCommerce plugin installed and activated.
 -   WordPress and WooCommerce APIs are active and accessible.
 
-Additionally, you'll need a Doofinder account. If you don't have one yet, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 30-day free trial. Or, you can also do this during the installation process.
+Additionally, you'll need a Doofinder account. If you don't have one yet, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 15-day free trial. Or, you can also do this during the installation process.
 
 
 **You have two options to install the plugin**:
@@ -125,6 +125,9 @@ For in-depth insights into Doofinder and its features, check out our comprehensi
 You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/doofinder-for-woocommerce)
 
 == Changelog ==
+
+= 2.20.1 =
+- Update the plugin description
 
 = 2.20.0 =
 - WooCommerce stores register their Doofinder sales from the plugin when it is installed or updated to this version.
