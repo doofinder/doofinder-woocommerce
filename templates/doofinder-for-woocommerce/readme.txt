@@ -42,7 +42,7 @@ Increase your WooCommerce store's conversion rates by up to 30% using our AI-dri
 
 == Requirements ==
 
-**Important**: To use this plugin you need to have an account with Doofinder. If you don't have an account, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 30-day free trial period.
+**Important**: To use this plugin you need to have an account with Doofinder. If you don't have an account, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 15-day free trial period.
 
 The minimum technical requirements are the same as the WordPress ones.
 
@@ -125,6 +125,9 @@ For in-depth insights into Doofinder and its features, check out our comprehensi
 You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/doofinder-for-woocommerce)
 
 == Changelog ==
+
+= 2.20.2 =
+- Update the requirements section of the plugin description
 
 = 2.20.1 =
 - Update the plugin description
