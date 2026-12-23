@@ -26,4 +26,5 @@ class Doofinder_Constants {
 	const VERSION            = '2.20.2';
 	const PLUGINS_URL_FORMAT = 'https://%splugins.doofinder.com';
 	const API_URL_FORMAT     = 'https://%sadmin.doofinder.com';
+	const CONFIG_URL_FORMAT  = 'https://%sconfig.doofinder.com';
 }

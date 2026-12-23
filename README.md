@@ -75,6 +75,7 @@ The root **`.env`** lists all variables with comments. For the **dev stack**, th
 | `FS_METHOD` | `wp-config.php` constant. Committed default `direct` (install plugins from the WP repo without FTP creds). |
 | `PLUGIN_VERSION` | Plugin version baked into the main plugin file, `readme.txt`, and `class-constants.php` by `make doofinder-configure`. |
 | `DOOFINDER_PLUGINS_URL_FORMAT` / `DOOFINDER_API_URL_FORMAT` | URL format strings (`%s` is replaced at runtime by the region prefix). Override in `.env.local` to point the plugin at your own ngrok stack. |
+| `DOOFINDER_CONFIG_URL_FORMAT` | Base URL of the layer config script (`/2.x/<store_id>.js` is appended). To load the layer from your local stack, override it in `.env.local` with your local bucket, e.g. `https://<handler>-fakes3.ngrok.doofinder.com/eu1-df-store-config-files`. |
 
 **Default access (Docker dev stack):** After **`make init`**, with the stock `.env` (`WEB_SERVICE_PORT=9010`, admin `admin` / `admin123`):
 
@@ -90,7 +91,7 @@ The root **`.env`** lists all variables with comments. For the **dev stack**, th
 - **First-time setup:** `make init` builds images, installs WordPress + WooCommerce, activates the Doofinder plugin, and runs `make doofinder-configure` first so generated source files are fresh. The shop starts empty.
 - **First-time setup with demo products:** `make init-with-data` does the same as `make init` but also imports WooCommerce's bundled sample products (only takes effect on a fresh install).
 - **Bump the plugin version for a release:** edit `PLUGIN_VERSION` in `.env`, then `make doofinder-configure`, then commit.
-- **Point the plugin at your local Doofinder backend:** put `DOOFINDER_PLUGINS_URL_FORMAT` / `DOOFINDER_API_URL_FORMAT` in `.env.local`, run `make doofinder-configure`, refresh the browser.
+- **Point the plugin at your local Doofinder backend:** put `DOOFINDER_PLUGINS_URL_FORMAT` / `DOOFINDER_API_URL_FORMAT` / `DOOFINDER_CONFIG_URL_FORMAT` in `.env.local`, run `make doofinder-configure`, refresh the browser.
 - **Start / stop the stack:** `make start`, `make stop`.
 - **Activate / uninstall / reinstall the plugin:** `make doofinder-install`, `make doofinder-uninstall` (⚠️ destructive — runs `register_uninstall_hook`), `make doofinder-reinstall`.
 - **DB snapshot:** `make db-backup` (optionally `make db-backup prefix=_name`); restore with `make db-restore file=backup.sql.gz`.
