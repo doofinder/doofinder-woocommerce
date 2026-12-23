@@ -95,6 +95,8 @@ class JS_Layer {
 			$layer           = str_replace( 'https://cdn.doofinder.com/livelayer/1/js/loader.min.js', DF_LAYER_HOST . '/assets/js/loader.js', $layer );
 		}
 
+		$layer = preg_replace( '#https://((?:eu1|us1|ap1)-)?config\.doofinder\.com(?=/2\.x/)#', sprintf( Doofinder_Constants::CONFIG_URL_FORMAT, '${1}' ), $layer );
+
 		$this->output_page_context_variables();
 		echo $layer; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
