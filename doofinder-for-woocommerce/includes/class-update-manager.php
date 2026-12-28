@@ -154,9 +154,9 @@ class Update_Manager {
 	private static function add_admin_notice( $version, $message = '' ) {
 		$formatted_version = self::format_normalized_plugin_version( $version );
 		/* translators: %s is replaced with the version number. */
-		$title = sprintf( __( 'An error occurred while updating the Doofinder Database to the %s version.', 'wordpress-doofinder' ), $formatted_version );
+		$title = sprintf( __( 'An error occurred while updating the Doofinder Database to the %s version.', 'doofinder-for-woocommerce' ), $formatted_version );
 		/* translators: %1$s is replaced with the `<a>` opening tag and %2$s by `</a>`. */
-		$message .= '<p>' . sprintf( __( 'For more details please contact us at our %1$s support center%2$s.', 'wordpress-doofinder' ), '<a target="_blank" href="https://support.doofinder.com/pages/contact-us.html">', '</a>' ) . '</p>';
+		$message .= '<p>' . sprintf( __( 'For more details please contact us at our %1$s support center%2$s.', 'doofinder-for-woocommerce' ), '<a target="_blank" href="https://support.doofinder.com/pages/contact-us.html">', '</a>' ) . '</p>';
 		Admin_Notices::add_notice( 'update-' . $version, $title, $message, 'error', null, '', true );
 	}
 
@@ -288,6 +288,32 @@ class Update_Manager {
 	 */
 	public static function update_021703() {
 		Log::delete_log_files();
+		return true;
+	}
+
+	/**
+	 * Update: 2.19.5
+	 * Remove the error notice of the 2.19.3 update, whose ALTER TABLE failed on databases without
+	 * that permission. The update on save attempts are now kept in an option instead.
+	 *
+	 * @return bool
+	 */
+	public static function update_021905() {
+		Admin_Notices::remove_notice( 'update-021903' );
+		return true;
+	}
+
+	/**
+	 * Update: 2.20.0
+	 * Ask Doofinder to take the sales of the WooCommerce stores from the plugin, which sends them since
+	 * 2.18.0. It is queued from `init`, as updates run on `plugins_loaded`, before the Action Scheduler
+	 * can queue.
+	 *
+	 * @return bool
+	 */
+	public static function update_022000() {
+		add_action( 'init', array( Sales_From_Platform::class, 'queue_activation' ) );
+
 		return true;
 	}
 }

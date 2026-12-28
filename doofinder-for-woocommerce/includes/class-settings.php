@@ -152,13 +152,13 @@ class Settings {
 
 		self::$tabs = array(
 			'authentication' => array(
-				'label'     => __( 'General Settings', 'wordpress-doofinder' ),
+				'label'     => __( 'General Settings', 'doofinder-for-woocommerce' ),
 				'fields_cb' => 'add_general_settings',
 			),
 		);
 
 		self::$tabs['data_configuration'] = array(
-			'label'     => __( 'Data Configuration', 'wordpress-doofinder' ),
+			'label'     => __( 'Data Configuration', 'doofinder-for-woocommerce' ),
 			'fields_cb' => 'add_data_settings',
 		);
 

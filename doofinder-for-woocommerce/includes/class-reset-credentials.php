@@ -65,7 +65,7 @@ class Reset_Credentials {
 
 		?>
 		<p class="doofinder-button-reset-credentials" style="left: 10px;float:right;position:relative;top:-68px;">
-			<a id="doofinder-reset-credentials" href="#" class="button-secondary"><?php esc_html_e( 'Reset Credentials', 'wordpress-doofinder' ); ?></a>
+			<a id="doofinder-reset-credentials" href="#" class="button-secondary"><?php esc_html_e( 'Reset Credentials', 'doofinder-for-woocommerce' ); ?></a>
 		</p>
 		<?php
 

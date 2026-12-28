@@ -114,7 +114,7 @@ trait Renderers {
 			add_settings_error(
 				'doofinder_for_wp_messages',
 				'doofinder_for_wp_message',
-				__( 'Settings Saved', 'wordpress-doofinder' ),
+				__( 'Settings Saved', 'doofinder-for-woocommerce' ),
 				'updated'
 			);
 		}
@@ -169,7 +169,7 @@ trait Renderers {
 				<?php
 				esc_html_e(
 					'You have a multi-language plugin installed. Please choose language first to configure Doofinder.',
-					'wordpress-doofinder'
+					'doofinder-for-woocommerce'
 				);
 				?>
 					</p>
@@ -213,7 +213,7 @@ trait Renderers {
 		<?php
 		esc_html_e(
 			'The secret token is used to authenticate requests. Don`t need to use prefixes like eu1-, us1-...',
-			'wordpress-doofinder'
+			'doofinder-for-woocommerce'
 		);
 		?>
 												</span></span>
@@ -244,7 +244,7 @@ trait Renderers {
 		<?php
 		esc_html_e(
 			'The region in which you are registered in doofinder',
-			'wordpress-doofinder'
+			'doofinder-for-woocommerce'
 		);
 		// Allow `<option>` and its attributes in `wp_kses()` function.
 		$kses_args = array(
@@ -296,7 +296,7 @@ trait Renderers {
 		<?php
 		esc_html_e(
 			'The host for plugins must contain point to the server where you have registered.',
-			'wordpress-doofinder'
+			'doofinder-for-woocommerce'
 		);
 		?>
 												</span></span>
@@ -328,7 +328,7 @@ trait Renderers {
 		<?php
 		esc_html_e(
 			'The Hash id of a search engine in your Doofinder Account.',
-			'wordpress-doofinder'
+			'doofinder-for-woocommerce'
 		);
 		?>
 												</span></span>
@@ -342,7 +342,7 @@ trait Renderers {
 
 			<?php if ( ! $saved_value ) : ?>
 				<button type="button" id="doofinder-create-search-engine" class="button-secondary" style="white-space: nowrap;" data-lang="<?php echo esc_attr( (string) $this->language->get_active_language() ); ?>">
-					<?php esc_html_e( 'Create Search Engine', 'wordpress-doofinder' ); ?>
+					<?php esc_html_e( 'Create Search Engine', 'doofinder-for-woocommerce' ); ?>
 				</button>
 				<span class="spinner" id="doofinder-create-search-engine-spinner" style="float: none; margin: 0;"></span>
 			<?php endif; ?>
@@ -380,7 +380,7 @@ trait Renderers {
 
 		<span class="doofinder-tooltip">
 			<span>
-				<?php esc_html_e( 'Configure how often changes will be sent to Doofinder. It will only be executed if there are changes.', 'wordpress-doofinder' ); ?>
+				<?php esc_html_e( 'Configure how often changes will be sent to Doofinder. It will only be executed if there are changes.', 'doofinder-for-woocommerce' ); ?>
 			</span>
 		</span>
 		<select name="<?php echo esc_attr( $option_name ); ?>" class="widefat">
@@ -398,7 +398,7 @@ trait Renderers {
 			?>
 				<a id="force-update-on-save" href="#" class="button-secondary update-on-save-btn update-icon">
 					<span class="dashicons dashicons-update"></span>
-					<?php esc_html_e( 'Update now!', 'wordpress-doofinder' ); ?>
+					<?php esc_html_e( 'Update now!', 'doofinder-for-woocommerce' ); ?>
 				</a>
 		<?php endif; ?>
 		<span class="update-result-wrapper"></span>
@@ -416,7 +416,7 @@ trait Renderers {
 		?>
 		<span class="doofinder-tooltip">
 			<span>
-				<?php esc_html_e( 'Activating this option you are inserting the script into your store code. You can manage product visibility in Doofinder.', 'wordpress-doofinder' ); ?>
+				<?php esc_html_e( 'Activating this option you are inserting the script into your store code. You can manage product visibility in Doofinder.', 'doofinder-for-woocommerce' ); ?>
 			</span>
 		</span>
 
@@ -444,7 +444,7 @@ trait Renderers {
 		<?php
 		esc_html_e(
 			'The script is obtained from Doofinder servers instead of from the JS Layer Script field.',
-			'wordpress-doofinder'
+			'doofinder-for-woocommerce'
 		);
 		?>
 												</span></span>
@@ -455,7 +455,7 @@ trait Renderers {
 														?>
 				checked <?php endif; ?>>
 
-			<?php esc_html_e( 'Load JS Layer directly from Doofinder', 'wordpress-doofinder' ); ?>
+			<?php esc_html_e( 'Load JS Layer directly from Doofinder', 'doofinder-for-woocommerce' ); ?>
 		</label>
 
 		<?php
@@ -474,7 +474,7 @@ trait Renderers {
 		<?php
 		esc_html_e(
 			'Paste here the JS Layer code obtained from Doofinder.',
-			'wordpress-doofinder'
+			'doofinder-for-woocommerce'
 		);
 		$textarea_value = ! empty( $saved_value ) ? wp_unslash( $saved_value ) : '';
 		?>
@@ -502,7 +502,7 @@ trait Renderers {
 		$options       = array();
 		foreach ( $image_sizes as $id => $image_size ) {
 			$name      = $id . ' - ' . $image_size['width'] . ' x ' . $image_size['height'];
-			$name      = 'medium' === $id ? $name . ' (' . __( 'Recommended', 'wordpress-doofinder' ) . ')' : $name;
+			$name      = 'medium' === $id ? $name . ' (' . __( 'Recommended', 'doofinder-for-woocommerce' ) . ')' : $name;
 			$options[] = array(
 				'value' => $id,
 				'name'  => $name,

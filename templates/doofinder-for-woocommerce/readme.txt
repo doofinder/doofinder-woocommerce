@@ -1,9 +1,9 @@
-=== DOOFINDER Search and Discovery for WP & WooCommerce ===
+=== Doofinder: AI Search & Discovery for WooCommerce ===
 Contributors: Doofinder
 Tags: search, autocomplete
 Version: ${PLUGIN_VERSION}
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
 Stable tag: ${PLUGIN_VERSION}
 License: MIT
@@ -42,7 +42,7 @@ Increase your WooCommerce store's conversion rates by up to 30% using our AI-dri
 
 == Requirements ==
 
-**Important**: To use this plugin you need to have an account with Doofinder. If you don't have an account, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 30-day free trial period.
+**Important**: To use this plugin you need to have an account with Doofinder. If you don't have an account, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 15-day free trial period.
 
 The minimum technical requirements are the same as the WordPress ones.
 
@@ -81,7 +81,7 @@ The installation and activation process for Doofinder is the same as any other [
 -   WooCommerce plugin installed and activated.
 -   WordPress and WooCommerce APIs are active and accessible.
 
-Additionally, you'll need a Doofinder account. If you don't have one yet, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 30-day free trial. Or, you can also do this during the installation process.
+Additionally, you'll need a Doofinder account. If you don't have one yet, you can sign up [here](http://www.doofinder.com/signup?utm_campaign=Content&utm_source=WooCommerce%20Profile&utm_content=Doofinder%20Sign%20Up) to start your 15-day free trial. Or, you can also do this during the installation process.
 
 
 **You have two options to install the plugin**:
@@ -126,8 +126,30 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
-= 2.20.0 =
+= 2.21.0 =
 - Added basic support for Polylang plugin (before this version, only WPML was supported)
+
+= 2.20.2 =
+- Update the requirements section of the plugin description
+
+= 2.20.1 =
+- Update the plugin description
+
+= 2.20.0 =
+- WooCommerce stores register their Doofinder sales from the plugin when it is installed or updated to this version.
+- Orders created in the admin are not sent as sales.
+
+= 2.19.6 =
+- Fixed the "Undefined array key 0" PHP warning and the missing category in the Doofinder script on product pages when the product categories are not keyed from 0.
+
+= 2.19.5 =
+- Replaced the ALTER TABLE of the update on save table with an option.
+
+= 2.19.4 =
+- Compatibility with WordPress 7.2 and fixes for the issues reported by Plugin Check.
+
+= 2.19.3 =
+- Fixed update on save removing products from the queue when the request to Doofinder failed. Failed items are now retried on the next runs, up to 3 attempts.
 
 = 2.19.2 =
 - Fixed attributes marked as "Used for variations" not being indexed on non-variable products (e.g. products converted from variable to simple).

@@ -96,11 +96,11 @@ class Add_To_Cart {
 	 */
 	public static function doofinder_ajax_add_to_cart() {
 		if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['nonce'] ), self::ACTION_NAME ) ) {
-			wp_send_json_error( __( 'Nonce verification failed.', 'wordpress-doofinder' ), WP_Http::BAD_REQUEST );
+			wp_send_json_error( __( 'Nonce verification failed.', 'doofinder-for-woocommerce' ), WP_Http::BAD_REQUEST );
 		}
 
 		if ( ! isset( $_POST['product_id'] ) || ! isset( $_POST['variation_id'] ) ) {
-			wp_send_json_error( __( 'Required params are missing.', 'wordpress-doofinder' ), WP_Http::BAD_REQUEST );
+			wp_send_json_error( __( 'Required params are missing.', 'doofinder-for-woocommerce' ), WP_Http::BAD_REQUEST );
 		}
 
 		/**

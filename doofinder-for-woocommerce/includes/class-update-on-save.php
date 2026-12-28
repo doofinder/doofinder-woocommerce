@@ -18,6 +18,20 @@ use Doofinder\WP\Multilanguage\Multilanguage;
 class Update_On_Save {
 
 	/**
+	 * Number of failed attempts after which an item is removed from the update queue.
+	 *
+	 * @var int
+	 */
+	const MAX_ATTEMPTS = 3;
+
+	/**
+	 * Option that counts the failed attempts of the queued items, as `[ action => [ post_id => attempts ] ]`.
+	 *
+	 * @var string
+	 */
+	const ATTEMPTS_OPTION = 'doofinder_update_on_save_attempts';
+
+	/**
 	 * IDs of the posts changed during the current request, pending to be queued.
 	 *
 	 * The keys are the post IDs, so a post that fires several hooks is only kept once.
@@ -274,6 +288,9 @@ class Update_On_Save {
 
 		$result = $wpdb->get_var( $wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . 'doofinder_update_on_save WHERE post_id = %d', $post_id ) );
 
+		// A new change gives the post a fresh set of attempts.
+		self::forget_attempts( array( $post_id ), array( 'update', 'delete' ) );
+
 		if ( null !== $result ) {
 			$wpdb->update(
 				$table_name,
@@ -350,6 +367,7 @@ class Update_On_Save {
 		global $wpdb;
 
 		$wpdb->query( 'TRUNCATE TABLE ' . $wpdb->prefix . 'doofinder_update_on_save' );
+		delete_option( self::ATTEMPTS_OPTION );
 
 		$log = new Log( 'update-on-save-add-item.log' );
 		$log->log( 'Cleaned database' );
@@ -365,6 +383,7 @@ class Update_On_Save {
 		$table_name = $wpdb->prefix . 'doofinder_update_on_save';
 
 		$wpdb->query( 'DROP TABLE ' . $wpdb->prefix . 'doofinder_update_on_save' );
+		delete_option( self::ATTEMPTS_OPTION );
 
 		$log = new Log( 'update-on-save-add-item.log' );
 		$log->log( 'Deleted database' );
@@ -380,13 +399,116 @@ class Update_On_Save {
 	 */
 	public static function clean_updated_items( $ids, $action ) {
 		global $wpdb;
-		$table_name = $wpdb->prefix . 'doofinder_update_on_save';
-		$ids        = implode( ',', esc_sql( $ids ) );
-		$query      = 'DELETE FROM ' . esc_sql( $table_name ) . " WHERE post_id IN ($ids) AND type_action = '" . esc_sql( $action ) . "'";
-		// WordPress.DB.PreparedSQL can be ignored because we are sanitizing everything with `esc_sql()` function instead.
-		$affected_rows = $wpdb->query( $query ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$ids          = array_map( 'absint', (array) $ids );
+		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		$values       = array_merge( $ids, array( $action ) );
+
+		self::forget_attempts( $ids, array( $action ) );
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$affected_rows = $wpdb->query( $wpdb->prepare( 'DELETE FROM ' . $wpdb->prefix . "doofinder_update_on_save WHERE post_id IN ($placeholders) AND type_action = %s", $values ) );
 
 		$log = new Log( 'update-on-save-add-item.log' );
-		$log->log( 'Update on save: ' . $action . "d $affected_rows rows with IDs: $ids" );
+		$log->log( 'Update on save: ' . $action . "d $affected_rows rows with IDs: " . implode( ',', $ids ) );
+	}
+
+	/**
+	 * Counts one more failed attempt for the given queued items.
+	 *
+	 * @param array  $ids Array of post IDs.
+	 * @param string $action Update on save action (can be update, create or delete).
+	 *
+	 * @return void
+	 */
+	public static function increment_attempts( $ids, $action ) {
+		$attempts = self::get_attempts();
+
+		foreach ( $ids as $id ) {
+			$id                         = (int) $id;
+			$attempts[ $action ][ $id ] = ( $attempts[ $action ][ $id ] ?? 0 ) + 1;
+		}
+
+		self::save_attempts( $attempts );
+	}
+
+	/**
+	 * Removes from the update on save database table the entries that have reached the maximum number of failed attempts.
+	 *
+	 * @param string $action Update on save action (can be update, create or delete).
+	 *
+	 * @return void
+	 */
+	public static function drop_exhausted_items( $action ) {
+		$attempts = self::get_attempts();
+
+		$ids = array_keys(
+			array_filter(
+				$attempts[ $action ] ?? array(),
+				function ( $count ) {
+					return $count >= self::MAX_ATTEMPTS;
+				}
+			)
+		);
+
+		if ( empty( $ids ) ) {
+			return;
+		}
+
+		self::clean_updated_items( $ids, $action );
+
+		$log = new Log( 'update-on-save-add-item.log' );
+		$log->log( 'Update on save: gave up on the ' . $action . ' of IDs ' . implode( ',', $ids ) . ' after ' . self::MAX_ATTEMPTS . ' failed attempts' );
+	}
+
+	/**
+	 * Removes the failed attempts counted for the given posts and actions.
+	 *
+	 * @param array $ids Array of post IDs.
+	 * @param array $actions Update on save actions whose attempts are removed.
+	 *
+	 * @return void
+	 */
+	private static function forget_attempts( $ids, $actions ) {
+		$attempts = self::get_attempts();
+		if ( empty( $attempts ) ) {
+			return;
+		}
+
+		foreach ( $actions as $action ) {
+			foreach ( $ids as $id ) {
+				unset( $attempts[ $action ][ (int) $id ] );
+			}
+			if ( empty( $attempts[ $action ] ) ) {
+				unset( $attempts[ $action ] );
+			}
+		}
+
+		self::save_attempts( $attempts );
+	}
+
+	/**
+	 * Gets the failed attempts of the queued items.
+	 *
+	 * @return array<string, array<int, int>>
+	 */
+	private static function get_attempts() {
+		$attempts = get_option( self::ATTEMPTS_OPTION, array() );
+		return is_array( $attempts ) ? $attempts : array();
+	}
+
+	/**
+	 * Saves the failed attempts of the queued items, without autoload since only the update on save reads them.
+	 *
+	 * @param array<string, array<int, int>> $attempts Failed attempts by action and post ID.
+	 *
+	 * @return void
+	 */
+	private static function save_attempts( $attempts ) {
+		if ( empty( $attempts ) ) {
+			delete_option( self::ATTEMPTS_OPTION );
+			return;
+		}
+
+		update_option( self::ATTEMPTS_OPTION, $attempts, false );
 	}
 }

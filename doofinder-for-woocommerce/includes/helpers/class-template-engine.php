@@ -88,7 +88,7 @@ class Template_Engine {
 			throw new \LogicException(
 				sprintf(
 					/* translators: %1$s is replaced with the template name and %2$s by the path where the template is located. */
-					esc_html__( 'Template "%1$s" cannot be found in "%2$s".' ),
+					esc_html__( 'Template "%1$s" cannot be found in "%2$s".', 'doofinder-for-woocommerce' ),
 					esc_html( $template ),
 					esc_html( $location )
 				)
