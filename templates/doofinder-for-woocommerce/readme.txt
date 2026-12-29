@@ -126,6 +126,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 2.21.0 =
+- Added basic support for Polylang plugin (before this version, only WPML was supported)
+
 = 2.20.2 =
 - Update the requirements section of the plugin description
 
